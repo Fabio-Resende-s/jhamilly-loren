@@ -2,207 +2,809 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Uma Surpresa Especial ❤️</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Natal e Feliz Ano Novo ❤ Jhamilly Loren & Kalebe Henrick</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+  *{margin:0;padding:0;box-sizing:border-box}
 
-body{
-    font-family: 'Segoe UI', sans-serif;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+  :root{
+    --dourado:#ffd166;
+    --vermelho:#e63946;
+    --verde:#2a9d8f;
+  }
+
+  body{
     min-height:100vh;
-    background:linear-gradient(135deg,#ff9ec4,#ffd6e7);
-    padding:20px;
-}
+    font-family:'Poppins', system-ui, sans-serif;
+    color:#fff;
+    background: radial-gradient(circle at 50% -10%, #1e2a5e 0%, #0d1330 45%, #050814 100%);
+    overflow-x:hidden;
+  }
 
-.card{
-    background:#fff;
-    width:100%;
-    max-width:500px;
-    padding:30px;
-    border-radius:25px;
-    text-align:center;
-    box-shadow:0 15px 35px rgba(0,0,0,.15);
-}
+  /* ---------- CÉU ESTRELADO ---------- */
+  #ceu{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .estrela{
+    position:absolute;border-radius:50%;background:#fff;
+    animation:piscar 3s infinite ease-in-out;
+  }
+  @keyframes piscar{
+    0%,100%{opacity:.12;transform:scale(.6)}
+    50%{opacity:1;transform:scale(1.4)}
+  }
 
-h1{
-    color:#ff4d88;
-    margin-bottom:15px;
-}
+  /* ---------- NEVE ---------- */
+  #snow{position:fixed;inset:0;z-index:1;pointer-events:none}
 
-p{
-    color:#555;
-    margin-bottom:15px;
-}
+  /* ---------- CONTEÚDO ---------- */
+  main{
+    position:relative;z-index:2;
+    max-width:1000px;margin:0 auto;
+    padding:52px 20px 90px;text-align:center;
+  }
 
-input{
-    width:100%;
-    padding:14px;
-    border:2px solid #ffd1de;
-    border-radius:12px;
-    font-size:16px;
-    margin-bottom:15px;
-}
+  h1{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(2.6rem, 8vw, 5rem);
+    line-height:1.1;
+    background:linear-gradient(180deg,#fffdf5,#ffd166 55%,#e8a33d);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 20px rgba(255,209,102,.45));
+  }
 
-button{
-    background:#ff4d88;
-    color:white;
-    border:none;
-    padding:14px 25px;
-    font-size:16px;
-    border-radius:12px;
-    cursor:pointer;
-    transition:.3s;
-}
+  .sub{
+    margin-top:14px;
+    font-weight:300;
+    letter-spacing:.5px;
+    color:#cfd7ff;
+    font-size:clamp(.95rem,2.5vw,1.1rem);
+  }
 
-button:hover{
-    transform:scale(1.05);
-}
+  .sub strong{color:var(--dourado);font-weight:600}
 
-.erro{
-    color:red;
-    margin-top:10px;
-}
+  .divisor{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:28px auto 0;max-width:420px;color:var(--dourado);font-size:1.2rem;
+  }
+  .divisor::before,.divisor::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,209,102,.6),transparent);
+  }
 
-#giftBox,
-#surpresa{
+  /* ---------- CARDS COM FOTO ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:32px;
+    margin:56px 0 24px;
+  }
+
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+    border:1px solid rgba(255,209,102,.28);
+    border-radius:26px;
+    padding:20px 20px 26px;
+    backdrop-filter:blur(6px);
+    box-shadow:0 18px 45px rgba(0,0,0,.5);
+    transition:transform .45s ease, box-shadow .45s ease;
+  }
+  .card:hover{transform:translateY(-9px);box-shadow:0 28px 65px rgba(0,0,0,.65)}
+
+  /* FOTO REDONDA E PEQUENA */
+  .photo{
+    position:relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow:hidden;
+    border:4px solid var(--dourado);
+    box-shadow:0 0 0 4px rgba(230,57,70,.35), 0 0 32px rgba(255,209,102,.35);
+    background:linear-gradient(160deg,#16204a,#0b1129);
+  }
+
+  .photo img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .6s ease;
+  }
+  .card:hover .photo img{transform:scale(1.06)}
+
+  /* Quando a foto não existe, mostra o aviso */
+  .placeholder{
     display:none;
-}
+    position:absolute;inset:0;
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;padding:16px;text-align:center;
+    color:#b9c4f0;font-size:.85rem;line-height:1.4;
+  }
+  .placeholder .emoji{font-size:2.6rem}
+  .placeholder small{color:#7d8ac4;font-size:.72rem}
+  .sem-foto .placeholder{display:flex}
+  .sem-foto img{display:none}
 
-.presente{
-    font-size:90px;
+  .card h2{
+    font-family:'Great Vibes', cursive;
+    font-size:2.1rem;
+    margin-top:18px;
+    color:var(--dourado);
+    text-shadow:0 0 22px rgba(255,209,102,.45);
+  }
+
+  .card p{
+    margin-top:6px;
+    font-size:.9rem;
+    font-weight:300;
+    color:#cdd5ff;
+  }
+
+  /* ---------- CARTA DO PAPAI ---------- */
+  .carta{
+    position:relative;
+    max-width:720px;
+    margin:30px auto 0;
+    padding:38px 28px;
+    border-radius:26px;
+    background:linear-gradient(180deg, rgba(230,57,70,.12), rgba(42,157,143,.10));
+    border:1px solid rgba(255,209,102,.3);
+    box-shadow:0 20px 55px rgba(0,0,0,.5);
+  }
+
+  .carta::before{
+    content:"🎄";
+    position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    font-size:2rem;
+    filter:drop-shadow(0 0 12px rgba(255,209,102,.6));
+  }
+
+  .carta p{
+    font-weight:300;
+    line-height:1.85;
+    font-size:clamp(.95rem,2.4vw,1.05rem);
+    color:#e7ebff;
+    margin-bottom:16px;
+  }
+
+  .carta .abre{
+    font-family:'Great Vibes', cursive;
+    font-size:2rem;
+    color:var(--dourado);
+    margin-bottom:14px;
+  }
+
+  .carta .destaque{color:#ffd166;font-weight:600}
+
+  .assinatura{
+    margin-top:26px;
+    font-size:.95rem;
+    color:#cfd7ff;
+  }
+  .assinatura span{
+    display:inline-block;
+    font-family:'Great Vibes', cursive;
+    font-size:2.2rem;
+    color:var(--vermelho);
+    text-shadow:0 0 24px rgba(230,57,70,.7);
+    margin-top:4px;
+  }
+
+  /* ================= ROLETA ================= */
+  .roleta-section {
+    margin-top: 60px;
+    text-align: center;
+  }
+  .roleta-section h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: var(--dourado);
+    margin-bottom: 10px;
+  }
+  .roleta-section p {
+    font-size: 0.95rem;
+    color: #cfd7ff;
+    margin-bottom: 30px;
+  }
+
+  .roleta-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto;
+  }
+
+  /* O Ponteiro Vermelho */
+  .ponteiro {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-top: 35px solid var(--vermelho);
+    z-index: 10;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+  }
+
+  /* A Roda da Roleta */
+  .roleta {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 8px solid var(--dourado);
+    background: #1e2a5e;
+    box-shadow: 0 0 30px rgba(255,209,102,0.4), inset 0 0 20px rgba(0,0,0,0.8);
+    position: relative;
+    transition: transform 5s cubic-bezier(0.17, 0.67, 0.1, 1.02);
+    overflow: hidden;
+  }
+
+  /* As fatias coloridas */
+  .roleta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(
+      #e63946 0deg 60deg,
+      #2a9d8f 60deg 120deg,
+      #ffd166 120deg 180deg,
+      #e63946 180deg 240deg,
+      #2a9d8f 240deg 300deg,
+      #ffd166 300deg 360deg
+    );
+    border-radius: 50%;
+  }
+
+  /* Números nas fatias */
+  .fatia {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  }
+  .fatia-1 { transform: rotate(30deg) translateY(-100px); }
+  .fatia-2 { transform: rotate(90deg) translateY(-100px); }
+  .fatia-3 { transform: rotate(150deg) translateY(-100px); }
+  .fatia-4 { transform: rotate(210deg) translateY(-100px); }
+  .fatia-5 { transform: rotate(270deg) translateY(-100px); }
+  .fatia-6 { transform: rotate(330deg) translateY(-100px); }
+
+  /* Botão Central */
+  .btn-girar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--vermelho);
+    color: #fff;
+    border: 4px solid #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    transition: all 0.2s ease;
+  }
+  .btn-girar:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: #f04c59;
+  }
+  .btn-girar:disabled {
+    background: #555;
+    cursor: not-allowed;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* ================= MODAL (JANELINHA DO PRÊMIO) ================= */
+  .modal {
+    display: none; 
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+  }
+  .modal.ativo {
+    display: flex;
+  }
+  .modal-conteudo {
+    background: linear-gradient(180deg, #1e2a5e, #0d1330);
+    padding: 30px;
+    border-radius: 20px;
+    border: 2px solid var(--dourado);
+    text-align: center;
+    max-width: 350px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 0 50px rgba(255,209,102,0.3);
+    animation: aparecer 0.4s cubic-bezier(0.17, 0.67, 0.1, 1.02);
+  }
+  @keyframes aparecer {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .fechar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-conteudo h2 {
+    color: var(--dourado);
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+  }
+  .icone-premio {
+    font-size: 4rem;
+    margin: 15px 0;
+    animation: flutuar 2s infinite ease-in-out;
+  }
+  @keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  #textoPremio {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 25px;
+    line-height: 1.4;
+  }
+  .btn-confirmar {
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .btn-confirmar:hover {
+    transform: scale(1.05);
+  }
+
+  /* ---------- CONTAGEM ---------- */
+  .contagem{margin-top:60px}
+  .contagem h3{
+    font-weight:300;
+    font-size:.95rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#9fabe0;
+    margin-bottom:18px;
+  }
+
+  .relogio{
+    display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+  }
+
+  .relogio div{
+    min-width:78px;
+    padding:14px 10px;
+    border-radius:16px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,209,102,.25);
+    box-shadow:inset 0 0 22px rgba(255,209,102,.08);
+  }
+
+  .relogio span{
+    display:block;
+    font-size:1.8rem;
+    font-weight:600;
+    color:var(--dourado);
+    text-shadow:0 0 18px rgba(255,209,102,.5);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .relogio small{
+    display:block;
+    margin-top:4px;
+    font-size:.68rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#9fabe0;
+  }
+
+  footer{
+    margin-top:56px;
+    font-size:.8rem;
+    font-weight:300;
+    color:#7d8ac4;
+    line-height:1.9;
+  }
+
+  /* ---------- BOTÃO DE MÚSICA ---------- */
+  #btnMusica{
+    position:fixed;
+    right:18px;bottom:18px;
+    z-index:5;
+    width:56px;height:56px;
+    border-radius:50%;
+    border:1px solid rgba(255,209,102,.5);
+    background:rgba(13,19,48,.85);
+    color:var(--dourado);
+    font-size:1.35rem;
     cursor:pointer;
-    animation:pular 1s infinite;
-}
-
-@keyframes pular{
-    50%{
-        transform:translateY(-10px);
-    }
-}
-
-img{
-    width:100%;
-    margin-top:15px;
-    border-radius:15px;
-    box-shadow:0 5px 20px rgba(0,0,0,.2);
-}
-
-.mensagem{
-    margin-top:20px;
-    line-height:1.8;
-    color:#444;
-    font-size:18px;
-}
-
-.cora{
-    color:#ff4d88;
-    font-size:24px;
-}
+    backdrop-filter:blur(6px);
+    box-shadow:0 8px 25px rgba(0,0,0,.5), 0 0 22px rgba(255,209,102,.25);
+    transition:transform .25s ease, background .25s ease;
+  }
+  #btnMusica:hover{transform:scale(1.1)}
+  #btnMusica.tocando{animation:pulsar 1.1s infinite}
+  @keyframes pulsar{
+    0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.5)}
+    50%{box-shadow:0 0 0 16px rgba(255,209,102,0)}
+  }
 </style>
 </head>
 <body>
 
-<div class="card">
+<div id="ceu"></div>
+<canvas id="snow"></canvas>
 
-    <h1>❤️ Oi Filha ❤️</h1>
+<main>
 
-    <div id="quiz">
-        <p>Responda a pergunta para abrir sua surpresa.</p>
+  <h1>Feliz Natal &amp; Feliz Ano Novo</h1>
+  <p class="sub">Uma homenagem do <strong>papai</strong> para os seus dois maiores amores</p>
 
-        <h3 style="margin-bottom:15px;">
-            Qual cidade eu sempre vou visitar no meu coração?
-        </h3>
+  <div class="divisor">❤</div>
 
-        <input
-            type="text"
-            id="resposta"
-            placeholder="Digite sua resposta">
+  <!-- ================= FOTOS ================= -->
+  <section class="cards">
 
-        <button onclick="verificar()">
-            Responder
-        </button>
-
-        <div id="erro" class="erro"></div>
-    </div>
-
-    <div id="giftBox">
-        <h2>Parabéns! 🎉</h2>
-        <p>Você acertou!</p>
-
-        <div class="presente" onclick="abrirPresente()">
-            🎁
+    <article class="card">
+      <div class="photo">
+        <img src="./img/fot.jpg" alt="Jhamilly Loren"
+             onerror="this.parentNode.classList.add('sem-foto')">
+        <div class="placeholder">
+          <span class="emoji">👧🎄</span>
+          Coloque a foto aqui<br>
+          <small>arquivo: jhamilly.jpg</small>
         </div>
+      </div>
+      <h2>Jhamilly Loren</h2>
+      <p>Meu orgulho, minha princesinha ❤</p>
+    </article>
 
-        <p>Clique no presente.</p>
-    </div>
-
-    <div id="surpresa">
-        <span class="cora">❤️❤️❤️</span>
-
-        <img src="./img/foto1.jpg" alt="Minha filha">
-
-        <div class="mensagem">
-            Filha,
-
-            não importa a distância,
-            você sempre estará dentro do meu coração.
-
-            Todos os dias penso em você,
-            sinto orgulho da pessoa maravilhosa que está se tornando
-            e agradeço por ter você na minha vida.
-
-            Que você nunca esqueça o quanto é amada,
-            especial e importante para mim.
-
-            Te amo infinitamente! ❤️
-
-            Com todo meu carinho.
+    <article class="card">
+      <div class="photo">
+        <img src="./img/foto15.jpg" alt="Kalebe Henrick"
+             onerror="this.parentNode.classList.add('sem-foto')">
+        <div class="placeholder">
+          <span class="emoji">👦🎄</span>
+          Coloque a foto aqui<br>
+          <small>arquivo: kalebe.jpg</small>
         </div>
-    </div>
+      </div>
+      <h2>Kalebe Henrick</h2>
+      <p>Meu parceiro, meu orgulho ❤</p>
+    </article>
 
-</div>
+  </section>
+
+  <!-- ================= CARTA ================= -->
+  <section class="carta">
+    <p class="abre">Meus amores,</p>
+
+    <p>
+      O papai está com uma <span class="destaque">saudade enorme</span> de vocês.
+      Mesmo de longe, o meu coração está aí com vocês em cada detalhe deste Natal:
+      no cheiro do panetone, nas luzes piscando, no sorriso de vocês.
+    </p>
+
+    <p>
+      Queria estar aí abraçando vocês, vendo a alegria nos olhos de vocês ao abrir cada presente.
+      Mas quero que saibam que <span class="destaque">o papai ama vocês mais que tudo nesta vida</span>
+      e que vocês são o meu maior presente, todos os dias do ano.
+    </p>
+
+    <p>
+      Que o Menino Jesus abençoe cada passo de vocês, ilumine os sonhos de vocês
+      e que o Ano Novo traga muita saúde, alegria, paz e muitas risadas.
+      Que nunca falte amor, e que nunca falte o papai aqui torcendo por vocês.
+    </p>
+
+    <p class="assinatura">
+      Com todo o meu amor, do fundo do coração,
+      <br><span>Papai ❤</span>
+    </p>
+  </section>
+
+  <!-- ================= ROLETA DE PRESENTES ================= -->
+  <section class="roleta-section">
+    <h3>🎁 Roleta de Presentes do Papai 🎁</h3>
+    <p>Jhamilly e Kalebe, girem a roleta para descobrir o prêmio de vocês!</p>
+    
+    <div class="roleta-wrapper">
+      <div class="ponteiro"></div>
+      <div class="roleta" id="rodaRoleta">
+        <div class="fatia fatia-1">1</div>
+        <div class="fatia fatia-2">2</div>
+        <div class="fatia fatia-3">3</div>
+        <div class="fatia fatia-4">4</div>
+        <div class="fatia fatia-5">5</div>
+        <div class="fatia fatia-6">6</div>
+      </div>
+      <button id="btnGirar" class="btn-girar">Girar<br>Roleta</button>
+    </div>
+  </section>
+
+  <!-- MODAL DO PRÊMIO -->
+  <div id="modalPremio" class="modal">
+    <div class="modal-conteudo">
+      <span class="fechar" id="fecharModal">&times;</span>
+      <h2>🎉 Você ganhou! 🎉</h2>
+      <div class="icone-premio" id="iconePremio">🎁</div>
+      <p id="textoPremio">Um abraço bem apertado!</p>
+      <button id="btnFecharModal" class="btn-confirmar">Obaa! Obrigado papai ❤</button>
+    </div>
+  </div>
+
+  <!-- ================= CONTAGEM ================= -->
+  <section class="contagem">
+    <h3>Faltam para o Ano Novo</h3>
+    <div class="relogio">
+      <div><span id="dias">00</span><small>dias</small></div>
+      <div><span id="horas">00</span><small>horas</small></div>
+      <div><span id="min">00</span><small>min</small></div>
+      <div><span id="seg">00</span><small>seg</small></div>
+    </div>
+  </section>
+
+  <footer>
+    Feito com amor pelo papai 🎅🎄✨<br>
+    Jhamilly Loren &amp; Kalebe Henrick
+  </footer>
+
+</main>
+
+<button id="btnMusica" title="Tocar Jingle Bells">🎵</button>
 
 <script>
-function verificar(){
+/* ================== ESTRELAS ================== */
+(function(){
+  const ceu = document.getElementById('ceu');
+  for (let i = 0; i < 130; i++) {
+    const e = document.createElement('div');
+    e.className = 'estrela';
+    const t = 1 + Math.random() * 2;
+    e.style.width = t + 'px';
+    e.style.height = t + 'px';
+    e.style.left = Math.random() * 100 + '%';
+    e.style.top = Math.random() * 100 + '%';
+    e.style.animationDelay = (Math.random() * 3) + 's';
+    e.style.animationDuration = (2 + Math.random() * 3) + 's';
+    ceu.appendChild(e);
+  }
+})();
 
-    const resposta =
-    document.getElementById("resposta")
-    .value
-    .trim()
-    .toLowerCase();
+/* ================== NEVE ================== */
+(function(){
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let flocos = [];
 
-    const correta = "joinville";
+  function redimensionar(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    criar();
+  }
 
-    if(resposta === correta){
+  function criar(){
+    const qtd = Math.min(180, Math.floor(window.innerWidth / 11));
+    flocos = Array.from({ length: qtd }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.4 + 0.7,
+      v: Math.random() * 0.9 + 0.35,
+      d: Math.random() * Math.PI * 2,
+      o: Math.random() * 0.55 + 0.4
+    }));
+  }
 
-        document.getElementById("quiz")
-        .style.display="none";
+  function animar(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const f of flocos){
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.o + ')';
+      ctx.fill();
 
-        document.getElementById("giftBox")
-        .style.display="block";
+      f.y += f.v;
+      f.d += 0.012;
+      f.x += Math.sin(f.d) * 0.55;
+
+      if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
+      if (f.x > canvas.width + 5) f.x = -5;
+      if (f.x < -5) f.x = canvas.width + 5;
     }
-    else{
-        document.getElementById("erro")
-        .innerText="Resposta incorreta 😢 Tente novamente.";
-    }
-}
+    requestAnimationFrame(animar);
+  }
 
-function abrirPresente(){
+  window.addEventListener('resize', redimensionar);
+  redimensionar();
+  animar();
+})();
 
-    document.getElementById("giftBox")
-    .style.display="none";
+/* ================== CONTAGEM PARA O ANO NOVO ================== */
+(function(){
+  const agoraInicial = new Date();
+  const alvo = new Date(agoraInicial.getFullYear() + 1, 0, 1, 0, 0, 0);
 
-    document.getElementById("surpresa")
-    .style.display="block";
-}
+  const elDias  = document.getElementById('dias');
+  const elHoras = document.getElementById('horas');
+  const elMin   = document.getElementById('min');
+  const elSeg   = document.getElementById('seg');
+
+  const dois = n => String(n).padStart(2, '0');
+
+  function atualizar(){
+    let dif = alvo - new Date();
+    if (dif < 0) dif = 0;
+
+    const s = Math.floor(dif / 1000);
+    elDias.textContent  = dois(Math.floor(s / 86400));
+    elHoras.textContent = dois(Math.floor((s % 86400) / 3600));
+    elMin.textContent   = dois(Math.floor((s % 3600) / 60));
+    elSeg.textContent   = dois(s % 60);
+  }
+
+  atualizar();
+  setInterval(atualizar, 1000);
+})();
+
+/* ================== ROLETA DE PRESENTES ================== */
+(function(){
+  const btnGirar = document.getElementById('btnGirar');
+  const roleta = document.getElementById('rodaRoleta');
+  const modal = document.getElementById('modalPremio');
+  const fecharModal = document.getElementById('fecharModal');
+  const btnFecharModal = document.getElementById('btnFecharModal');
+  const textoPremio = document.getElementById('textoPremio');
+  const iconePremio = document.getElementById('iconePremio');
+
+  // LISTA DE PRÊMIOS (Edite aqui o que você quer que saia)
+  const premios = [
+    { icone: "🤗", texto: "Um abraço bem apertado do papai!" },
+    { icone: "🎁", texto: "Um presente surpresa!" },
+    { icone: "🍦", texto: "Um sorvete delicioso!" },
+    { icone: "😘", texto: "Um paceio no shop!" },
+    { icone: "🍿", texto: "Uma noite de cinema com pipoca!" },
+    { icone: "🧸", texto: "Um brinquedo novo!" }
+  ];
+
+  let girando = false;
+  let rotacaoAtual = 0;
+
+  btnGirar.addEventListener('click', () => {
+    if (girando) return;
+    girando = true;
+    btnGirar.disabled = true;
+    btnGirar.innerHTML = "Girando...";
+
+    // Sorteia um prêmio (de 0 a 5)
+    const indicePremio = Math.floor(Math.random() * premios.length);
+
+    // Calcula os graus para parar na fatia correta
+    const grausFatia = indicePremio * 60 + 30;
+    
+    // Adiciona voltas completas (5 voltas) + o ajuste para o ponteiro
+    const voltas = 5;
+    const rotacaoFinal = rotacaoAtual + (voltas * 360) + (360 - grausFatia) + (Math.random() * 20 - 10);
+
+    // Aplica a rotação no CSS
+    roleta.style.transform = `rotate(${rotacaoFinal}deg)`;
+    rotacaoAtual = rotacaoFinal;
+
+    // Espera 5 segundos (tempo da animação CSS) e mostra o prêmio
+    setTimeout(() => {
+      textoPremio.textContent = premios[indicePremio].texto;
+      iconePremio.textContent = premios[indicePremio].icone;
+      modal.classList.add('ativo');
+      
+      girando = false;
+      btnGirar.disabled = false;
+      btnGirar.innerHTML = "Girar<br>Roleta";
+    }, 5200);
+  });
+
+  function fechar() {
+    modal.classList.remove('ativo');
+  }
+
+  fecharModal.addEventListener('click', fechar);
+  btnFecharModal.addEventListener('click', fechar);
+  
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) fechar();
+  });
+})();
+
+/* ================== MÚSICA (Jingle Bells) ================== */
+(function(){
+  const botao = document.getElementById('btnMusica');
+  let audioCtx = null;
+  let tocando = false;
+
+  const freq = { C:523.25, D:587.33, E:659.25, F:698.46, G:783.99, A:880.00, B:987.77, R:0 };
+
+  const melodia = [
+    ['E',1],['E',1],['E',2],
+    ['E',1],['E',1],['E',2],
+    ['E',1],['G',1],['C',1],['D',1],['E',4],
+    ['F',1],['F',1],['F',2],
+    ['F',1],['E',1],['E',2],
+    ['E',1],['D',1],['D',1],['E',1],['D',2],['G',2],
+    ['E',1],['E',1],['E',2],
+    ['E',1],['E',1],['E',2],
+    ['E',1],['G',1],['C',1],['D',1],['E',4],
+    ['F',1],['F',1],['F',2],
+    ['F',1],['E',1],['E',2],
+    ['G',1],['G',1],['F',1],['D',1],['C',4]
+  ];
+
+  function tocar(){
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const tempo = 0.28;
+    let t = audioCtx.currentTime + 0.08;
+
+    melodia.forEach(([nota, dur]) => {
+      const d = dur * tempo;
+      if (nota !== 'R') {
+        const osc = audioCtx.createOscillator();
+        const g   = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq[nota];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.16, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d * 0.92);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + d);
+      }
+      t += d;
+    });
+
+    return t - audioCtx.currentTime;
+  }
+
+  botao.addEventListener('click', () => {
+    if (tocando) return;
+    tocando = true;
+    botao.classList.add('tocando');
+    botao.textContent = '🔔';
+
+    const duracao = tocar();
+
+    setTimeout(() => {
+      tocando = false;
+      botao.classList.remove('tocando');
+      botao.textContent = '🎵';
+    }, duracao * 1000 + 400);
+  });
+})();
 </script>
 
 </body>
